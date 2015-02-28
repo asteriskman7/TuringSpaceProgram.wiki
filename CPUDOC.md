@@ -9,3 +9,17 @@ There are 8 general purpose registers, R0-R7. Each register is 16 bits.
 ## Memory
 
 A total of 2^16 words of memory can be addressed. Memory words are 16 bits.
+
+## I/O
+
+Interfacing with external devices is controlled with the I/O instructions. These instructions take an address and data.
+
+## ALU
+
+TBD
+
+## Full Opcode Table
+
+| name | arguments | encoding | description |
+| ---- | --------- | -------- | ----------- |
+| const | a b | 0x? | Store the constant value b into location a |
