@@ -10,13 +10,18 @@ There are 8 general purpose registers, R0-R7. Each register is 16 bits.
 
 A total of 2^16 words of memory can be addressed. Memory words are 16 bits.
 
+## ALU
+
+TBD
+
 ## I/O
 
 Interfacing with external devices is controlled with the I/O instructions. These instructions take an address and data.
 
-## ALU
+## Interrupts
 
-TBD
+Asynchronous interrupts are available. When an interrupt occurs (some state) with be saved to (somewhere) and the program counter will be set to (some address).
+
 
 ## Full Opcode Table
 
