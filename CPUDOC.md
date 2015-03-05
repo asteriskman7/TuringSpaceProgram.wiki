@@ -5,11 +5,18 @@ The TSP CPU is a simple 16 bit processor. In some scenarios the capabilities of 
 ## Registers
 
 All registers are 16 bits.
+
 There are 8 general purpose registers, R0-R7.
-1 program counter register PC.
-1 stack pointer register SP.
-1 ALU flag register AF.
-1 interrupt mask register IM.
+
+There are 8 special registers.
+
+| reg index (S) | reg name | mnemonic |
+| ------------- | -------- | -------- |
+| 0             | program counter | PC |
+| 1             | stack pointer | SP |
+| 2             | ALU flags | AF |
+| 3             | interrupt mask register | IM |
+| 4-7           | UNDEFINED | N/A |
 
 ## Memory
 
@@ -37,9 +44,9 @@ The ALU can perform the following functions:
 * Shift right
 * Shift left
 
-## I/O
+## IO
 
-Interfacing with external devices is controlled with the I/O instructions. These instructions require a device number and data. The interpretation of the data is left to the device.
+Interfacing with external devices is controlled with the IO instructions. These instructions require a device number and data. The interpretation of the data is left to the device. Since devices have 4K words of data mapped into the memory address space, the IO instructions are not for general communication with IO devices but for commands and configuration.
 
 ## Interrupts
 
@@ -48,9 +55,19 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 
 ## Full Opcode Table
 
-| name  | arguments | encoding | description |
-| ----  | --------- | -------- | ----------- |
-| load  | ?         | 0x?      | Load 1 word into register from reg, ram, const, io |
-| store | ?         | ?        | Store 1 word from register into reg, ram, io |
-| alu   | ?         |          | perform supported arithmetic operation, place result in R0, set flags |
-| jump  | ?         |          | perform conditional or unconditional jump, possibly storing or loading state for function calls |
+| category | mnemonic | name  | arguments | encoding | description |
+| -------- | -------- | ----- | --------- | -------- | ----------- |
+| load/store |          |       | 0x0???    | Load 1 word into register from reg, ram, const, io |
+|          | ld       | load reg | RA, RB    | 0b0000 0000 AAAA BBBB | Load contents of RB into RA |
+|          | ldr      | load ram | RA, RB    | 0b0000 0001 AAAA BBBB | Load contents from RAM[RB] into RA |  
+|          | ldh      | load const high | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
+|          | ldl      | lost const low  | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 least significant bits of RA |
+|          | lds      | load special    | RA, RSPECIAL | 0b0000 0100 AAAA SSSS | Load contents of special reg S into RA |
+|          | str      | store ram       | RA, RB | 0b0000 0101 AAAA BBBB | Store contents from RB into RAM[RA] |
+|          | sts      | store special   | RSPECIAL, RA | 0b0000 0110 SSSS AAAA | Store contents of RA into special reg S |
+| IO       |          |      |          | 0x1???     | Read or write to IO devices |
+|          | IOR      | IO read         | RA     | 0b0001 0NNN AAAA 0000 | Load IO device N value into RA | 
+|          | IOW      | IO write        | RA     | 0b0001 1NNN AAAA 0000 | Write the contents of RA to IO device N |
+|          | 
+| alu      |          |       | 0x2???    | perform supported arithmetic operation, place result in R0, set flags |
+| jump     |          |       | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
