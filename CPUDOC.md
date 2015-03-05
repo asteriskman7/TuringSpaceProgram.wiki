@@ -1,6 +1,6 @@
 # CPU Description
 
-The TSP CPU is a simple 16 bit processor. In some scenarios the capabilities of the TSP CPU may be reduced from what is described below. Any such deviation from the description below will be defined in the scenario description. 
+The TSP CPU is a simple 16 bit processor. All instructions are single word instructions. In some scenarios the capabilities of the TSP CPU may be reduced from what is described below. Any such deviation from the description below will be defined in the scenario description. 
 
 ## Registers
 
@@ -57,7 +57,7 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 
 | category | mnemonic | name  | arguments | encoding | description |
 | -------- | -------- | ----- | --------- | -------- | ----------- |
-| load/store |          |       | 0x0???    | Load 1 word into register from reg, ram, const, io |
+| load/store |        |       |           | 0x0???   | Load 1 word into register from reg, ram, const, io |
 |          | ld       | load reg | RA, RB    | 0b0000 0000 AAAA BBBB | Load contents of RB into RA |
 |          | ldr      | load ram | RA, RB    | 0b0000 0001 AAAA BBBB | Load contents from RAM[RB] into RA |  
 |          | ldh      | load const high | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
@@ -68,6 +68,5 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | IO       |          |      |          | 0x1???     | Read or write to IO devices |
 |          | IOR      | IO read         | RA     | 0b0001 0NNN AAAA 0000 | Load IO device N value into RA | 
 |          | IOW      | IO write        | RA     | 0b0001 1NNN AAAA 0000 | Write the contents of RA to IO device N |
-|          | 
 | alu      |          |       | 0x2???    | perform supported arithmetic operation, place result in R0, set flags |
 | jump     |          |       | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
