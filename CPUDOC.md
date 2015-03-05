@@ -63,8 +63,10 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 |          | ldh      | load const high | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
 |          | ldl      | lost const low  | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 least significant bits of RA |
 |          | lds      | load special    | RA, RSPECIAL | 0b0000 0100 AAAA SSSS | Load contents of special reg S into RA |
+|          | pop      | pop             | RA           | 0b0000 1000 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
 |          | str      | store ram       | RA, RB | 0b0000 0101 AAAA BBBB | Store contents from RB into RAM[RA] |
 |          | sts      | store special   | RSPECIAL, RA | 0b0000 0110 SSSS AAAA | Store contents of RA into special reg S |
+|          | push     | push            | RA           | 0b0000 1100 AAAA 0000 | Decrement SP by 1 and store the contents of RA into RAM[SP] |
 | IO       |          |      |          | 0x1???     | Read or write to IO devices |
 |          | IOR      | IO read         | RA     | 0b0001 0NNN AAAA 0000 | Load IO device N value into RA | 
 |          | IOW      | IO write        | RA     | 0b0001 1NNN AAAA 0000 | Write the contents of RA to IO device N |
