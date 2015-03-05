@@ -48,14 +48,20 @@ The ALU can perform the following functions:
 * Shift right
 * Shift left
 
+ALU operations may set or clear 1 or more bits in the ALU flags register.
+
 ## IO
 
 Interfacing with external devices is controlled with the IO instructions. These instructions require a device number and data. The interpretation of the data is left to the device. Since devices have 4K words of data mapped into the memory address space, the IO instructions are not for general communication with IO devices but for commands and configuration.
 
 ## Interrupts
 
-Asynchronous interrupts are available. When an enabled interrupt occurs (some state) will be saved to the stack and the program counter will be set to 0x001N, where N is the device number. Interrupts are enabled or disabled by use of the interrupt mask register (IM). If interrupt mask register bit N is a 1 then an interrupt from device N will be serviced, otherwise it will be ignored. Interrupts are serviced in priority from smallest device number to largest device number.
+Asynchronous interrupts are available. When an enabled interrupt occurs (some state) will be saved to the stack and the program counter will be set to 0x000N for software interrupts (where N is the software interrupt type) and 0x001N for device interrupts (where N is the device number generating the interrupt). Interrupts are enabled or disabled by use of the interrupt mask register (IM). If interrupt mask register bit N is a 1 then an interrupt from device N will be serviced, otherwise it will be ignored. Interrupts are serviced in priority from smallest number to largest number.
 
+| Software interrupt index | Interrupt description |
+| ------------------------ | --------------------- |
+| 0 | reset |
+| 1 - 15 | UNDEFINED |
 
 ## Full Opcode Table
 
