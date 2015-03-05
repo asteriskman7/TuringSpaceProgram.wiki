@@ -69,10 +69,10 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | -------- | -------- | ----- | --------- | -------- | ----------- |
 | load/store |        |       |           | 0x0???   | Load 1 word into register from register, ram, const or into ram from register |
 |          | ld       | load reg | RA, RB    | 0b0000 0000 AAAA BBBB | Load contents of RB into RA |
-|          | ldr      | load ram | RA, RB    | 0b0000 0001 AAAA BBBB | Load contents from RAM[RB] into RA |  
-|          | ldh      | load const high | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
-|          | ldl      | lost const low  | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 least significant bits of RA |
-|          | pop      | pop             | RA           | 0b0000 1001 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
+|          | ldr      | load ram | RA, RB    | 0b0000 0100 AAAA BBBB | Load contents from RAM[RB] into RA |  
+|          | ldh      | load const high | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
+|          | ldl      | lost const low  | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 least significant bits of RA |
+|          | pop      | pop             | RA           | 0b0000 1100 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
 |          | str      | store ram       | RA, RB | 0b0000 0101 AAAA BBBB | Store contents from RB into RAM[RA] |
 |          | push     | push            | RA           | 0b0000 1101 AAAA 0000 | Decrement SP by 1 and store the contents of RA into RAM[SP] |
 | IO       |          |      |          | 0x1???     | Read or write to IO devices |
