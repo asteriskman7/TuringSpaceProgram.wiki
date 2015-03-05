@@ -8,15 +8,19 @@ All registers are 16 bits.
 
 There are 8 general purpose registers, R0-R7.
 
-There are 8 special registers.
+There are 4 special registers.
 
-| reg index (S) | reg name | mnemonic |
+| reg index     | reg name | mnemonic |
 | ------------- | -------- | -------- |
-| 0             | program counter | PC |
-| 1             | stack pointer | SP |
-| 2             | ALU flags | AF |
-| 3             | interrupt mask register | IM |
-| 4-7           | UNDEFINED | N/A |
+| 0             | R0       | R0 |
+| 1             | R1       | R1 |
+| ...           | ...      | ... |
+| 7             | R7       | R7  |
+| 8             | program counter | PC |
+| 9             | stack pointer | SP |
+| 10             | ALU flags | AF |
+| 11             | interrupt mask register | IM |
+| 12-15           | UNDEFINED | N/A |
 
 ## Memory
 
@@ -57,16 +61,14 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 
 | category | mnemonic | name  | arguments | encoding | description |
 | -------- | -------- | ----- | --------- | -------- | ----------- |
-| load/store |        |       |           | 0x0???   | Load 1 word into register from reg, ram, const, io |
+| load/store |        |       |           | 0x0???   | Load 1 word into register from register, ram, const or into ram from register |
 |          | ld       | load reg | RA, RB    | 0b0000 0000 AAAA BBBB | Load contents of RB into RA |
 |          | ldr      | load ram | RA, RB    | 0b0000 0001 AAAA BBBB | Load contents from RAM[RB] into RA |  
 |          | ldh      | load const high | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
 |          | ldl      | lost const low  | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 least significant bits of RA |
-|          | lds      | load special    | RA, RSPECIAL | 0b0000 0100 AAAA SSSS | Load contents of special reg S into RA |
-|          | pop      | pop             | RA           | 0b0000 1000 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
+|          | pop      | pop             | RA           | 0b0000 1001 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
 |          | str      | store ram       | RA, RB | 0b0000 0101 AAAA BBBB | Store contents from RB into RAM[RA] |
-|          | sts      | store special   | RSPECIAL, RA | 0b0000 0110 SSSS AAAA | Store contents of RA into special reg S |
-|          | push     | push            | RA           | 0b0000 1100 AAAA 0000 | Decrement SP by 1 and store the contents of RA into RAM[SP] |
+|          | push     | push            | RA           | 0b0000 1101 AAAA 0000 | Decrement SP by 1 and store the contents of RA into RAM[SP] |
 | IO       |          |      |          | 0x1???     | Read or write to IO devices |
 |          | IOR      | IO read         | RA     | 0b0001 0NNN AAAA 0000 | Load IO device N value into RA | 
 |          | IOW      | IO write        | RA     | 0b0001 1NNN AAAA 0000 | Write the contents of RA to IO device N |
