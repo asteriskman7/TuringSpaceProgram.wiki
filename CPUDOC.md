@@ -25,6 +25,9 @@ Asynchronous interrupts are available. When an interrupt occurs (some state) wit
 
 ## Full Opcode Table
 
-| name | arguments | encoding | description |
-| ---- | --------- | -------- | ----------- |
-| const | a b | 0x? | Store the constant value b into location a |
+| name  | arguments | encoding | description |
+| ----  | --------- | -------- | ----------- |
+| load  | ?         | 0x?      | Load 1 word into register from reg, ram, const, io |
+| store | ?         | ?        | Store 1 word from register into reg, ram, io |
+| alu   | ?         |          | perform supported arithmetic operation, place result in R0, set flags |
+| jump  | ?         |          | perform conditional or unconditional jump, possibly storing or loading state for function calls |
