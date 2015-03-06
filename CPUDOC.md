@@ -83,4 +83,15 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 |          | IOR      | IO read         | RA     | 0b0001 0NNN AAAA 0000 | Load IO device N value into RA | 
 |          | IOW      | IO write        | RA     | 0b0001 1NNN AAAA 0000 | Write the contents of RA to IO device N |
 | alu      |          |       | 0x2???    | perform supported arithmetic operation, place result in R0, set flags |
+|          | ADD      | add             | RA, RB | 0b0010 0000 AAAA BBBB | Add RA and RB with result in R0 |
+|          | ADDC     | add const       | RA, CONST | 0b0010 0001 AAAA CCCC | Add RA and const CCCC with result in R0 |
+|          | SUB      | sub             | RA, RB | 0b0010 0010 AAAA BBBB | Subtract RB from RA with result into R0 |
+|          | SUBC     | sub const       | RA, CONST | 0b0010 0011 AAAA CCCC | Subtract const CCCC from RA with result in R0 |
+|          | AND      | and             | RA, RB    | 0b0010 0100 AAAA BBBB | RA AND RB => R0 |
+|          | OR       | or              | RA, RB    | 0b0010 0101 AAAA BBBB | RA OR RB => R0 |
+|          | XOR      | xor             | RA, RB    | 0b0010 0110 AAAA BBBB | RA XOR RB => R0 |
+|          | NOT      | not             | RA, RB    | 0b0010 0111 AAAA BBBB | NOT RA => R0 |
+|          | SFTR     | shift right     | RA, RB    | 0b0010 1000 AAAA BBBB | Shift RA right by RB bits, shifting in 0s on the left |
+|          | SFTRS    | shift right sign-ext | RA, RB | 0b0010 1001 AAAA BBBB | Shift RA right by RB bits, with sign extension |
+|          | SFTL     | shift left      | RA, RB    | 0b0010 1010 AAAA BBBB | Shift RA left by RB bits, shifting in 0s on the right |     
 | jump     |          |       | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
