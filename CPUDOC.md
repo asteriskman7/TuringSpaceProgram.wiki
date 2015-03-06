@@ -100,7 +100,7 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | AND      | and             | RA, RB    | 0b0010 0100 AAAA BBBB | RA AND RB => R0 |
 | OR       | or              | RA, RB    | 0b0010 0101 AAAA BBBB | RA OR RB => R0 |
 | XOR      | xor             | RA, RB    | 0b0010 0110 AAAA BBBB | RA XOR RB => R0 |
-| NOT      | not             | RA, RB    | 0b0010 0111 AAAA BBBB | NOT RA => R0 |
+| NOT      | not             | RA        | 0b0010 0111 AAAA 0000 | NOT RA => R0 |
 | SFTR     | shift right     | RA, RB    | 0b0010 1000 AAAA BBBB | Shift RA right by RB bits, shifting in 0s on the left |
 | SFTRS    | shift right sign-ext | RA, RB | 0b0010 1001 AAAA BBBB | Shift RA right by RB bits, with sign extension |
 | SFTL     | shift left      | RA, RB    | 0b0010 1010 AAAA BBBB | Shift RA left by RB bits, shifting in 0s on the right |     
