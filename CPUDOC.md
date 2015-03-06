@@ -20,7 +20,9 @@ There are 4 special registers.
 | 9             | stack pointer | SP |
 | 10             | ALU flags | AF |
 | 11             | interrupt mask register | IM |
-| 12-15           | UNDEFINED | N/A |
+| 12             | segment register | SEG |
+| 12-14           | UNDEFINED | N/A |
+| 15            | ZERO | ZERO |
 
 ## Memory
 
@@ -69,11 +71,13 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | -------- | -------- | ----- | --------- | -------- | ----------- |
 | load/store |        |       |           | 0x0???   | Load 1 word into register from register, ram, const or into ram from register |
 |          | ld       | load reg | RA, RB    | 0b0000 0000 AAAA BBBB | Load contents of RB into RA |
-|          | ldr      | load ram | RA, RB    | 0b0000 0100 AAAA BBBB | Load contents from RAM[RB] into RA |  
-|          | ldh      | load const high | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
 |          | ldl      | lost const low  | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 least significant bits of RA |
-|          | pop      | pop             | RA           | 0b0000 1100 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
+|          | ldh      | load const high | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
+|          | ldr      | load ram | RA, RB    | 0b0000 0100 AAAA BBBB | Load contents from RAM[RB] into RA |  
 |          | str      | store ram       | RA, RB | 0b0000 0101 AAAA BBBB | Store contents from RB into RAM[RA] |
+|          | ldrc     | load ram const | CONST   | 0b0000 0110 CCCC CCCC | Load ram from RAM[SEG + C] into R0 |
+|          | strc     | store ram const | CONST  | 0b0000 0111 CCCC CCCC | Store R0 into RAM[SEG + C] |
+|          | pop      | pop             | RA           | 0b0000 1100 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
 |          | push     | push            | RA           | 0b0000 1101 AAAA 0000 | Decrement SP by 1 and store the contents of RA into RAM[SP] |
 | IO       |          |      |          | 0x1???     | Read or write to IO devices |
 |          | IOR      | IO read         | RA     | 0b0001 0NNN AAAA 0000 | Load IO device N value into RA | 
