@@ -81,8 +81,8 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | -------- | ----- | --------- | -------- | ----------- |
 | **load/store** |       |           | 0x0???   | Load 1 word into register from register, ram, const or into ram from register |
 | ld       | load reg | RA, RB    | 0b0000 0000 AAAA BBBB | Load contents of RB into RA |
-| ldl      | lost const low  | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 least significant bits of RA |
-| ldh      | load const high | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
+| ldl      | lost const low  | CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 least significant bits of R0 |
+| ldh      | load const high | CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 most significant bits of R0 |
 | ldr      | load ram | RA, RB    | 0b0000 0100 AAAA BBBB | Load contents from RAM[RB] into RA |  
 | str      | store ram       | RA, RB | 0b0000 0101 AAAA BBBB | Store contents from RB into RAM[RA] |
 | ldrc     | load ram const | CONST   | 0b0000 0110 CCCC CCCC | Load ram from RAM[SEG + C] into R0 |
