@@ -112,3 +112,4 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | CALL1     | call proc one | CONST | 0b0010 0101 FFFF FFFF | if the 8 LSB of AF AND the constant F is not-zero push PC+1 onto stack and jump to JD |
 | RET0       | ret from proc zero  | CONST | 0b0010 0110 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero pop the top of the stack into PC |
 | RET1       | ret from proc one | CONST   | 0b0010 0111 FFFF FFFF | if the 8 LSB of AF AND the constant if is not-zero pop the top of the stack into PC |
+| INT        | Interrupt | CONST | 0b0010 1000 CCCC 0000 | Trigger software interrupt C |
