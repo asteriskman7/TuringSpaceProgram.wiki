@@ -38,17 +38,17 @@ There are 7 special registers.
 
 A total of 2^16 words of memory can be addressed. Memory words are 16 bits and can only be addressed on word boundaries, not byte boundaries.
 
-The memory range from 0x0000 to 0x7FFF is for general use by the cpu and is 32K words. The memory from 0x8000 to 0xFFFF is mapped to attached hardware devices. Device memory is mapped to addresses 0b1NNN&nbsp;0000&nbsp;0000&nbsp;0000 to 0b1NNN&nbsp;1111&nbsp;1111&nbsp;1111 where NNN is the 3 bit binary device number. Therefore, each device has 4K words mapped into the CPU memory space.
+The memory range from 0x0000 to 0x7FFF is for general use by the cpu and is 32K words. The memory from 0x8000 to 0xFFFF is mapped to attached hardware devices. Device memory is mapped to addresses 0b1NNN&nbsp;N000&nbsp;0000&nbsp;0000 to 0b1NNN&nbsp;N111&nbsp;1111&nbsp;1111 where NNNN is the 4 bit binary device number. Therefore, each device has 2K words mapped into the CPU memory space.
 
 | Address range   | Use |
 | :---------------: | :---: |
 | 0x0000 - 0x7FFF | CPU |
-| 0x8000 - 0x8FFF | Device 0 |
-| 0x9000 - 0x9FFF | Device 1 |
-| 0xA000 - 0xAFFF | Device 2 |
+| 0x8000 - 0x87FF | Device 0 |
+| 0x8800 - 0x8FFF | Device 1 |
+| 0x9000 - 0x97FF | Device 2 |
 | ... | ... |
-| 0xE000 - 0xEFFF | Device 6 |
-| 0xF000 - 0xFFFF | Device 7 |
+| 0xF000 - 0xF7FF | Device 14 |
+| 0xF800 - 0xFFFF | Device 15 |
 ## ALU
 
 The ALU can perform the following functions:
