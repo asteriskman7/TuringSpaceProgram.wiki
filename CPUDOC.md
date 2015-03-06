@@ -1,6 +1,8 @@
 # CPU Description
 
-The TSP CPU is a simple 16 bit processor. All instructions are single word instructions. In some scenarios the capabilities of the TSP CPU may be reduced from what is described below. Any such deviation from the description below will be defined in the scenario description. 
+The TSP CPU is a simple 16 bit processor. All instructions are single word instructions. Bits are numbered with the LSB as 0 on the right and the MSB as 15 on the left. Memory is only addressable on word boundaries and there are no multi-word opcodes. Therefore, the CPU does not have an inherent endianness.
+
+In some scenarios the capabilities of the TSP CPU may be reduced from what is described below. Any such deviation from the description below will be defined in the scenario description. 
 
 ## Registers
 
@@ -24,6 +26,13 @@ There are 7 special registers.
 | 13            | jump destination | JD |
 | 12-14         | UNDEFINED | N/A |
 | 15            | ZERO | ZERO |
+
+| ALU Flag index   | Description |
+| :--------------: | ----------- |
+| 0 | equals 0 |
+| 1 | negative. i.e. msb is 1 |
+| 2 | carry |
+| 3-15 | UNDEFINED |
 
 ## Memory
 
