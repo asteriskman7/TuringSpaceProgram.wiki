@@ -77,36 +77,36 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 
 ## Full Opcode Table
 
-| category | mnemonic | name  | arguments | encoding | description |
-| -------- | -------- | ----- | --------- | -------- | ----------- |
-| load/store |        |       |           | 0x0???   | Load 1 word into register from register, ram, const or into ram from register |
-|          | ld       | load reg | RA, RB    | 0b0000 0000 AAAA BBBB | Load contents of RB into RA |
-|          | ldl      | lost const low  | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 least significant bits of RA |
-|          | ldh      | load const high | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
-|          | ldr      | load ram | RA, RB    | 0b0000 0100 AAAA BBBB | Load contents from RAM[RB] into RA |  
-|          | str      | store ram       | RA, RB | 0b0000 0101 AAAA BBBB | Store contents from RB into RAM[RA] |
-|          | ldrc     | load ram const | CONST   | 0b0000 0110 CCCC CCCC | Load ram from RAM[SEG + C] into R0 |
-|          | strc     | store ram const | CONST  | 0b0000 0111 CCCC CCCC | Store R0 into RAM[SEG + C] |
-|          | pop      | pop             | RA           | 0b0000 1100 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
-|          | push     | push            | RA           | 0b0000 1101 AAAA 0000 | Decrement SP by 1 and store the contents of RA into RAM[SP] |
-| IO       |          |      |          | 0x1???     | Read or write to IO devices |
-|          | IOR      | IO read         | RA     | 0b0001 0NNN AAAA 0000 | Load IO device N value into RA | 
-|          | IOW      | IO write        | RA     | 0b0001 1NNN AAAA 0000 | Write the contents of RA to IO device N |
-| alu      |          |       | 0x2???    | perform supported arithmetic operation, place result in R0, set flags |
-|          | ADD      | add             | RA, RB | 0b0010 0000 AAAA BBBB | Add RA and RB with result in R0 |
-|          | ADDC     | add const       | RA, CONST | 0b0010 0001 AAAA CCCC | Add RA and const CCCC with result in R0 |
-|          | SUB      | sub             | RA, RB | 0b0010 0010 AAAA BBBB | Subtract RB from RA with result into R0 |
-|          | SUBC     | sub const       | RA, CONST | 0b0010 0011 AAAA CCCC | Subtract const CCCC from RA with result in R0 |
-|          | AND      | and             | RA, RB    | 0b0010 0100 AAAA BBBB | RA AND RB => R0 |
-|          | OR       | or              | RA, RB    | 0b0010 0101 AAAA BBBB | RA OR RB => R0 |
-|          | XOR      | xor             | RA, RB    | 0b0010 0110 AAAA BBBB | RA XOR RB => R0 |
-|          | NOT      | not             | RA, RB    | 0b0010 0111 AAAA BBBB | NOT RA => R0 |
-|          | SFTR     | shift right     | RA, RB    | 0b0010 1000 AAAA BBBB | Shift RA right by RB bits, shifting in 0s on the left |
-|          | SFTRS    | shift right sign-ext | RA, RB | 0b0010 1001 AAAA BBBB | Shift RA right by RB bits, with sign extension |
-|          | SFTL     | shift left      | RA, RB    | 0b0010 1010 AAAA BBBB | Shift RA left by RB bits, shifting in 0s on the right |     
-| jump     |          |       | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
-|          | JMP       | jump unconditional | N/A | 0b0011 0000 0000 0000 | Unconditionally jump to JD |
-|          | JMP0      | jump flags zero | CONST | 0b0010 0000 FFFF FFFF | Jump to JD if the 8 LSB of AF AND the constant F is zero |
-|          | JMP1      | jump flags one  | CONST | 0b0010 0001 FFFF FFFF | Jump to JD if the 8 LSB of AF AND the constant F is not-zero |
-|          | CALL      | call procedure  | N/A   | push PC+1 onto stack and jump to JD |
-|          | RET       | return from procedure | N/A | pop the top of the stack into PC |
+| mnemonic | name  | arguments | encoding | description |
+| -------- | ----- | --------- | -------- | ----------- |
+| load/store |       |           | 0x0???   | Load 1 word into register from register, ram, const or into ram from register |
+| ld       | load reg | RA, RB    | 0b0000 0000 AAAA BBBB | Load contents of RB into RA |
+| ldl      | lost const low  | RA, CONST | 0b0000 0010 CCCC CCCC | Load constant value into the 8 least significant bits of RA |
+| ldh      | load const high | RA, CONST | 0b0000 0011 CCCC CCCC | Load constant value into the 8 most significant bits of RA |
+| ldr      | load ram | RA, RB    | 0b0000 0100 AAAA BBBB | Load contents from RAM[RB] into RA |  
+| str      | store ram       | RA, RB | 0b0000 0101 AAAA BBBB | Store contents from RB into RAM[RA] |
+| ldrc     | load ram const | CONST   | 0b0000 0110 CCCC CCCC | Load ram from RAM[SEG + C] into R0 |
+| strc     | store ram const | CONST  | 0b0000 0111 CCCC CCCC | Store R0 into RAM[SEG + C] |
+| pop      | pop             | RA           | 0b0000 1100 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
+| push     | push            | RA           | 0b0000 1101 AAAA 0000 | Decrement SP by 1 and store the contents of RA into RAM[SP] |
+| IO       |      |          | 0x1???     | Read or write to IO devices |
+| IOR      | IO read         | RA     | 0b0001 0NNN AAAA 0000 | Load IO device N value into RA | 
+| IOW      | IO write        | RA     | 0b0001 1NNN AAAA 0000 | Write the contents of RA to IO device N |
+| alu      |      | 0x2???    | perform supported arithmetic operation, place result in R0, set flags |
+| ADD      | add             | RA, RB | 0b0010 0000 AAAA BBBB | Add RA and RB with result in R0 |
+| ADDC     | add const       | RA, CONST | 0b0010 0001 AAAA CCCC | Add RA and const CCCC with result in R0 |
+| SUB      | sub             | RA, RB | 0b0010 0010 AAAA BBBB | Subtract RB from RA with result into R0 |
+| SUBC     | sub const       | RA, CONST | 0b0010 0011 AAAA CCCC | Subtract const CCCC from RA with result in R0 |
+| AND      | and             | RA, RB    | 0b0010 0100 AAAA BBBB | RA AND RB => R0 |
+| OR       | or              | RA, RB    | 0b0010 0101 AAAA BBBB | RA OR RB => R0 |
+| XOR      | xor             | RA, RB    | 0b0010 0110 AAAA BBBB | RA XOR RB => R0 |
+| NOT      | not             | RA, RB    | 0b0010 0111 AAAA BBBB | NOT RA => R0 |
+| SFTR     | shift right     | RA, RB    | 0b0010 1000 AAAA BBBB | Shift RA right by RB bits, shifting in 0s on the left |
+| SFTRS    | shift right sign-ext | RA, RB | 0b0010 1001 AAAA BBBB | Shift RA right by RB bits, with sign extension |
+| SFTL     | shift left      | RA, RB    | 0b0010 1010 AAAA BBBB | Shift RA left by RB bits, shifting in 0s on the right |     
+| jump     |      | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
+| JMP       | jump unconditional | N/A | 0b0011 0000 0000 0000 | Unconditionally jump to JD |
+| JMP0      | jump flags zero | CONST | 0b0010 0000 FFFF FFFF | Jump to JD if the 8 LSB of AF AND the constant F is zero |
+| JMP1      | jump flags one  | CONST | 0b0010 0001 FFFF FFFF | Jump to JD if the 8 LSB of AF AND the constant F is not-zero |
+| CALL      | call proc  | N/A   | 0b0010 0010 0000 0000 | push PC+1 onto stack and jump to JD |
+| RET       | ret from proc | N/A | 0b0010 0011 0000 0000 |pop the top of the stack into PC |
