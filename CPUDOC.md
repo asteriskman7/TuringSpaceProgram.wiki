@@ -96,3 +96,8 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 |          | SFTRS    | shift right sign-ext | RA, RB | 0b0010 1001 AAAA BBBB | Shift RA right by RB bits, with sign extension |
 |          | SFTL     | shift left      | RA, RB    | 0b0010 1010 AAAA BBBB | Shift RA left by RB bits, shifting in 0s on the right |     
 | jump     |          |       | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
+|          | JMP       | jump unconditional | N/A | 0b0011 0000 0000 0000 | Unconditionally jump to JD |
+|          | JMP0      | jump flags zero | CONST | 0b0010 0000 FFFF FFFF | Jump to JD if the 8 LSB of AF AND the constant F is zero |
+|          | JMP1      | jump flags one  | CONST | 0b0010 0001 FFFF FFFF | Jump to JD if the 8 LSB of AF AND the constant F is not-zero |
+|          | CALL      | call procedure  | N/A   | push PC+1 onto stack and jump to JD |
+|          | RET       | return from procedure | N/A | pop the top of the stack into PC |
