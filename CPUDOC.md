@@ -24,7 +24,7 @@ There are 7 special registers.
 | 11            | interrupt mask register | IM |
 | 12            | segment register | SEG |
 | 13            | jump destination | JD |
-| 12-14         | UNDEFINED | N/A |
+| 14            | UNDEFINED | N/A |
 | 15            | ZERO | ZERO |
 
 | ALU Flag index   | Description |
