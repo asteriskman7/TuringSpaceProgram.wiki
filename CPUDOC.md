@@ -8,7 +8,7 @@ All registers are 16 bits.
 
 There are 8 general purpose registers, R0-R7.
 
-There are 4 special registers.
+There are 7 special registers.
 
 | reg index     | reg name | mnemonic |
 | ------------- | -------- | -------- |
@@ -18,10 +18,11 @@ There are 4 special registers.
 | 7             | R7       | R7  |
 | 8             | program counter | PC |
 | 9             | stack pointer | SP |
-| 10             | ALU flags | AF |
-| 11             | interrupt mask register | IM |
-| 12             | segment register | SEG |
-| 12-14           | UNDEFINED | N/A |
+| 10            | ALU flags | AF |
+| 11            | interrupt mask register | IM |
+| 12            | segment register | SEG |
+| 13            | jump destination | JD |
+| 12-14         | UNDEFINED | N/A |
 | 15            | ZERO | ZERO |
 
 ## Memory
