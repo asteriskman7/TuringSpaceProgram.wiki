@@ -92,7 +92,7 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | IO       |      |          | 0x1???     | Read or write to IO devices |
 | IOR      | IO read         | RA     | 0b0001 0NNN AAAA 0000 | Load IO device N value into RA | 
 | IOW      | IO write        | RA     | 0b0001 1NNN AAAA 0000 | Write the contents of RA to IO device N |
-| alu      |      | 0x2???    | perform supported arithmetic operation, place result in R0, set flags |
+| alu      |     |  | 0x2???    | perform supported arithmetic operation, place result in R0, set flags |
 | ADD      | add             | RA, RB | 0b0010 0000 AAAA BBBB | Add RA and RB with result in R0 |
 | ADDC     | add const       | RA, CONST | 0b0010 0001 AAAA CCCC | Add RA and const CCCC with result in R0 |
 | SUB      | sub             | RA, RB | 0b0010 0010 AAAA BBBB | Subtract RB from RA with result into R0 |
@@ -104,7 +104,7 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | SFTR     | shift right     | RA, RB    | 0b0010 1000 AAAA BBBB | Shift RA right by RB bits, shifting in 0s on the left |
 | SFTRS    | shift right sign-ext | RA, RB | 0b0010 1001 AAAA BBBB | Shift RA right by RB bits, with sign extension |
 | SFTL     | shift left      | RA, RB    | 0b0010 1010 AAAA BBBB | Shift RA left by RB bits, shifting in 0s on the right |     
-| jump     |      | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
+| jump     |     |  | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
 | JMP       | jump unconditional | N/A | 0b0011 0000 0000 0000 | Unconditionally jump to JD |
 | JMP0      | jump flags zero | CONST | 0b0010 0000 FFFF FFFF | Jump to JD if the 8 LSB of AF AND the constant F is zero |
 | JMP1      | jump flags one  | CONST | 0b0010 0001 FFFF FFFF | Jump to JD if the 8 LSB of AF AND the constant F is not-zero |
