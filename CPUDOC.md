@@ -106,10 +106,10 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | SFTL     | shift left      | RA, RB    | 0b0010 1010 AAAA BBBB | Shift RA left by RB bits, shifting in 0s on the right |     
 | **jump**     |     |  | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
 | JMP       | jump unconditional | N/A | 0b0011 0000 0000 0000 | Unconditionally jump to JD |
-| JMP0      | jump flags zero | CONST | 0b0010 0000 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero jump to JD |
-| JMP1      | jump flags one  | CONST | 0b0010 0001 FFFF FFFF | if the 8 LSB of AF AND the constant F is not-zero jump to JD|
-| CALL0     | call proc zero  | CONST | 0b0010 0100 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero push PC+1 onto stack and jump to JD |
-| CALL1     | call proc one | CONST | 0b0010 0101 FFFF FFFF | if the 8 LSB of AF AND the constant F is not-zero push PC+1 onto stack and jump to JD |
-| RET0       | ret from proc zero  | CONST | 0b0010 0110 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero pop the top of the stack into PC |
-| RET1       | ret from proc one | CONST   | 0b0010 0111 FFFF FFFF | if the 8 LSB of AF AND the constant if is not-zero pop the top of the stack into PC |
-| INT        | Interrupt | CONST | 0b0010 1000 CCCC 0000 | Trigger software interrupt C |
+| JMP0      | jump flags zero | CONST | 0b0011 0000 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero jump to JD |
+| JMP1      | jump flags one  | CONST | 0b0011 0001 FFFF FFFF | if the 8 LSB of AF AND the constant F is not-zero jump to JD|
+| CALL0     | call proc zero  | CONST | 0b0011 0100 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero push PC+1 onto stack and jump to JD |
+| CALL1     | call proc one | CONST | 0b0011 0101 FFFF FFFF | if the 8 LSB of AF AND the constant F is not-zero push PC+1 onto stack and jump to JD |
+| RET0       | ret from proc zero  | CONST | 0b0011 0110 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero pop the top of the stack into PC |
+| RET1       | ret from proc one | CONST   | 0b0011 0111 FFFF FFFF | if the 8 LSB of AF AND the constant if is not-zero pop the top of the stack into PC |
+| INT        | Interrupt | CONST | 0b0011 1000 CCCC 0000 | Trigger software interrupt C |
