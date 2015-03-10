@@ -4,6 +4,12 @@ The TSP CPU is a simple 16 bit processor. All instructions are single word instr
 
 In some scenarios the capabilities of the TSP CPU may be reduced from what is described below. Any such deviation from the description below will be defined in the scenario description. 
 
+1. [[Registers|CPUDOC#Registers]]
+1. [[Memory|CPUDOC#Memory]]
+1. [[IO|CPUDOC#IO]]
+1. [[Interrupts|CPUDOC#Interrupts]]
+1. [[Opcodes|CPUDOC#Opcodes]]
+
 ## Registers
 
 All registers are 16 bits.
@@ -75,7 +81,7 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | 0 | reset |
 | 1 - 15 | UNDEFINED |
 
-## Full Opcode Table
+## Opcodes
 
 | mnemonic | name  | arguments | encoding | description |
 | -------- | ----- | --------- | -------- | ----------- |
