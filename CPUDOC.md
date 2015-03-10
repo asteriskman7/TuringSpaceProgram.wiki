@@ -90,26 +90,26 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | pop      | pop             | RA           | 0b0000 1100 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
 | push     | push            | RA           | 0b0000 1101 AAAA 0000 | Decrement SP by 1 and store the contents of RA into RAM[SP] |
 | **IO**       |      |          | 0x1???     | Read or write to IO devices |
-| IOR      | IO read         | RA     | 0b0001 0000 AAAA NNNN | Load IO device N value into RA | 
-| IOW      | IO write        | RA     | 0b0001 0001 NNNN AAAA | Write the contents of RA to IO device N |
+| ior      | IO read         | RA     | 0b0001 0000 AAAA NNNN | Load IO device N value into RA | 
+| iow      | IO write        | RA     | 0b0001 0001 NNNN AAAA | Write the contents of RA to IO device N |
 | **alu**      |     |  | 0x2???    | perform supported arithmetic operation, place result in R0, set flags |
-| ADD      | add             | RA, RB | 0b0010 0000 AAAA BBBB | Add RA and RB with result in R0 |
-| ADDC     | add const       | RA, CONST | 0b0010 0001 AAAA CCCC | Add RA and const CCCC with result in R0 |
-| SUB      | sub             | RA, RB | 0b0010 0010 AAAA BBBB | Subtract RB from RA with result into R0 |
-| SUBC     | sub const       | RA, CONST | 0b0010 0011 AAAA CCCC | Subtract const CCCC from RA with result in R0 |
-| AND      | and             | RA, RB    | 0b0010 0100 AAAA BBBB | RA AND RB => R0 |
-| OR       | or              | RA, RB    | 0b0010 0101 AAAA BBBB | RA OR RB => R0 |
-| XOR      | xor             | RA, RB    | 0b0010 0110 AAAA BBBB | RA XOR RB => R0 |
-| NOT      | not             | RA        | 0b0010 0111 AAAA 0000 | NOT RA => R0 |
-| SFTR     | shift right     | RA, RB    | 0b0010 1000 AAAA BBBB | Shift RA right by RB bits, shifting in 0s on the left |
-| SFTRS    | shift right sign-ext | RA, RB | 0b0010 1001 AAAA BBBB | Shift RA right by RB bits, with sign extension |
-| SFTL     | shift left      | RA, RB    | 0b0010 1010 AAAA BBBB | Shift RA left by RB bits, shifting in 0s on the right |     
+| add      | add             | RA, RB | 0b0010 0000 AAAA BBBB | Add RA and RB with result in R0 |
+| addc     | add const       | RA, CONST | 0b0010 0001 AAAA CCCC | Add RA and const CCCC with result in R0 |
+| sub      | sub             | RA, RB | 0b0010 0010 AAAA BBBB | Subtract RB from RA with result into R0 |
+| subc     | sub const       | RA, CONST | 0b0010 0011 AAAA CCCC | Subtract const CCCC from RA with result in R0 |
+| and      | and             | RA, RB    | 0b0010 0100 AAAA BBBB | RA AND RB => R0 |
+| or       | or              | RA, RB    | 0b0010 0101 AAAA BBBB | RA OR RB => R0 |
+| xor      | xor             | RA, RB    | 0b0010 0110 AAAA BBBB | RA XOR RB => R0 |
+| not      | not             | RA        | 0b0010 0111 AAAA 0000 | NOT RA => R0 |
+| sftr     | shift right     | RA, RB    | 0b0010 1000 AAAA BBBB | Shift RA right by RB bits, shifting in 0s on the left |
+| sftrs    | shift right sign-ext | RA, RB | 0b0010 1001 AAAA BBBB | Shift RA right by RB bits, with sign extension |
+| sftl     | shift left      | RA, RB    | 0b0010 1010 AAAA BBBB | Shift RA left by RB bits, shifting in 0s on the right |     
 | **jump**     |     |  | 0x3???    | perform conditional or unconditional jump, possibly storing or loading state for function calls |
-| JMP       | jump unconditional | N/A | 0b0011 0000 0000 0000 | Unconditionally jump to JD |
-| JMP0      | jump flags zero | CONST | 0b0011 0000 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero jump to JD |
-| JMP1      | jump flags one  | CONST | 0b0011 0001 FFFF FFFF | if the 8 LSB of AF AND the constant F is not-zero jump to JD|
-| CALL0     | call proc zero  | CONST | 0b0011 0100 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero push PC+1 onto stack and jump to JD |
-| CALL1     | call proc one | CONST | 0b0011 0101 FFFF FFFF | if the 8 LSB of AF AND the constant F is not-zero push PC+1 onto stack and jump to JD |
-| RET0       | ret from proc zero  | CONST | 0b0011 0110 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero pop the top of the stack into PC |
-| RET1       | ret from proc one | CONST   | 0b0011 0111 FFFF FFFF | if the 8 LSB of AF AND the constant if is not-zero pop the top of the stack into PC |
-| INT        | Interrupt | CONST | 0b0011 1000 CCCC 0000 | Trigger software interrupt C |
+| jmp       | jump unconditional | N/A | 0b0011 0000 0000 0000 | Unconditionally jump to JD |
+| jmp0      | jump flags zero | CONST | 0b0011 0000 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero jump to JD |
+| jmp1      | jump flags one  | CONST | 0b0011 0001 FFFF FFFF | if the 8 LSB of AF AND the constant F is not-zero jump to JD|
+| call0     | call proc zero  | CONST | 0b0011 0100 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero push PC+1 onto stack and jump to JD |
+| call1     | call proc one | CONST | 0b0011 0101 FFFF FFFF | if the 8 LSB of AF AND the constant F is not-zero push PC+1 onto stack and jump to JD |
+| ret0       | ret from proc zero  | CONST | 0b0011 0110 FFFF FFFF | if the 8 LSB of AF AND the constant F is zero pop the top of the stack into PC |
+| ret1       | ret from proc one | CONST   | 0b0011 0111 FFFF FFFF | if the 8 LSB of AF AND the constant if is not-zero pop the top of the stack into PC |
+| int        | Interrupt | CONST | 0b0011 1000 CCCC 0000 | Trigger software interrupt |
