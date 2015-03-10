@@ -6,6 +6,7 @@ In some scenarios the capabilities of the TSP CPU may be reduced from what is de
 
 1. [[Registers|CPUDOC#registers]]
 1. [[Memory|CPUDOC#memory]]
+1. [[ALU|CPUDOC#alu]]
 1. [[IO|CPUDOC#io]]
 1. [[Interrupts|CPUDOC#interrupts]]
 1. [[Opcodes|CPUDOC#opcodes]]
