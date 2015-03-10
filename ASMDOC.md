@@ -2,10 +2,10 @@
 
 The TSP CPU assembly language syntax consists of 4 types of information which is described in more detail below.
 
-1. [[Instructions|ASMDOC#Instructions]]
-1. [[Directives|ASMDOC#Directives]]
-1. [[Macros|ASMDOC#Macros]]
-1. [[Comments|ASMDOC#Comments]]
+1. [[Instructions|ASMDOC#instructions]]
+1. [[Directives|ASMDOC#directives]]
+1. [[Macros|ASMDOC#macros]]
+1. [[Comments|ASMDOC#comments]]
 
 ## Instructions
 
