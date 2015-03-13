@@ -97,8 +97,8 @@ Asynchronous interrupts are available. When an enabled interrupt occurs (some st
 | pop      | pop             | RA           | 0b0000 1100 AAAA 0000 | Load the contents of RAM[SP] into RA and increment SP by 1 |
 | push     | push            | RA           | 0b0000 1101 AAAA 0000 | Decrement SP by 1 and store the contents of RA into RAM[SP] |
 | **IO**       |      |          | 0x1???     | Read or write to IO devices |
-| ior      | IO read         | RA     | 0b0001 0000 AAAA CCCC | Load IO device C value into RA | 
-| iow      | IO write        | RA     | 0b0001 0001 CCCC AAAA | Write the contents of RA to IO device C |
+| ior      | IO read         | RA, CONST | 0b0001 0000 AAAA CCCC | Load IO device C value into RA | 
+| iow      | IO write        | CONST, RA | 0b0001 0001 CCCC AAAA | Write the contents of RA to IO device C |
 | **alu**      |     |  | 0x2???    | perform supported arithmetic operation, place result in R0, set flags |
 | add      | add             | RA, RB | 0b0010 0000 AAAA BBBB | Add RA and RB with result in R0 |
 | addc     | add const       | RA, CONST | 0b0010 0001 AAAA CCCC | Add RA and const CCCC with result in R0 |
