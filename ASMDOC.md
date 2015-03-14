@@ -47,7 +47,20 @@ If a constant is larger than the space available only the least significant bits
 
 ## Directives
 
-Assembler directives do not directly translate into opcodes but are used by the assembler indirectly.
+Assembler directives do not translate into opcodes but are used by the assembler indirectly. Some directives generate data but others are used only by the assembler. Directive lines consist of 4 parts in the following order: `[label] <directive> <arguments> [comment]` Items in square brackets are optional.
+
+Labels work in the same way as for instructions but are only useful if the directive generates data. 
+
+Comments also work just as they do for instructions.
+
+Directives and their arguments are defined in the following table:
+
+| Directive | Arguments | Description |
+| --------- | --------- | ----------- |
+| .addr | Unsigned integer | Set the address of subsequent instructions or directives to the value provided. The value can be in decimal or hex (prefixed by 0x) and must be less than 0x10000 |
+| .ascii | Length, String | Set ram to Length characters from String. String starts after the first space after Length and can not contain any escapes. |
+| .hex | Hex | Set ram to the value of the Hex data. If Hex data is not a multiple of 16 bits it will be prefixed by 0s until it is.|
+| .int | Unsigned integer | Set ram to the value of the decimal Integer. Integer must be less than 0x10000 |
 
 ## Macros
 
