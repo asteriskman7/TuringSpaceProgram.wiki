@@ -9,6 +9,42 @@ The TSP CPU assembly language syntax consists of 4 types of information which is
 
 ## Instructions
 
+Instruction lines consist of 4 parts in the following order: `[label] <mnemonic> <arguments> [comment]`. Items in square brackets are optional.
+
+### Labels
+
+A line label must begin with a colon `:` and consist of one or more non-space characters. This label can be used elsewhere as an argument to an instruction that requires a constant. As an argument, it will be replaced with the address of the instruction where it was defined. All labels must be unique.
+
+### Mnemonic
+
+The instruction mnemonic is the short sequence of characters that identifies the type of instruction. See the [[opcodes table|CPUDOC#opcodes]] page for the list of mnemonics.
+
+### Arguments
+
+There are two types of arguments. Registers and constants. 
+
+A register is specified by using any one of the defined register names from the [[register table|CPUDOC#registers]]. 
+
+Constants come in 4 forms:
+
+1. Decimal - Any base 10 integer.
+2. Hexadecimal - A hexadecimal integer prefixed by 0x.
+3. Ascii - 1 or 2 ascii characters or hexadecimal escapes (like \xAB) surrounded by quotes `"`. Some characters, such as quotes `"`, semi-colons `;`, spaces, and new-lines, must be specified using the hexadecimal escape method.
+4. Label - A series of non-space characters preceded by a colon `:` that is defined as a instruction label somewhere in the code.
+
+Constants can also be modified by a selection mask suffix. The selection mask selects a set of 4 or 8 bits of the given constant. The valid selection masks and their bit masks are as follows:
+
+| Selection mask suffix | Bit mask |
+| --------------------- | -------- |
+| .l | 0000 0000 1111 1111 |
+| .ll | 0000 0000 0000 1111 |
+| .lh | 0000 0000 1111 0000 |
+| .h | 1111 1111 0000 0000 |
+| .hl | 0000 1111 0000 0000 |
+| .hh | 1111 0000 0000 0000 |
+
+If a constant is larger than the space available only the least significant bits will be used.
+
 ## Directives
 
 Assembler directives do not directly translate into opcodes but are used by the assembler indirectly.
