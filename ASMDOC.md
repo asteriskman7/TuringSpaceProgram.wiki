@@ -59,7 +59,7 @@ Directives and their arguments are defined in the following table:
 | --------- | --------- | ----------- |
 | .addr | Unsigned integer | Set the address of subsequent instructions or directives to the value provided. The value can be in decimal or hex (prefixed by 0x) and must be less than 0x10000 |
 | .ascii | Length, String | Set ram to Length characters from String. String starts after the first space after Length and can not contain any escapes. |
-| .hex | Hex | Set ram to the value of the Hex data. If Hex data is not a multiple of 16 bits it will be prefixed by 0s until it is.|
+| .hex | Hex | Set ram to the value of the Hex data. If Hex data is not a multiple of 16 bits, 0s will be appended until it is. |
 | .int | Unsigned integer | Set ram to the value of the decimal Integer. Integer must be less than 0x10000 |
 
 ## Macros
